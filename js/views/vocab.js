@@ -11,7 +11,7 @@ const THEMES = {
   gruss: 'Begrüßung & Höflichkeit', person: 'Personen', familie: 'Familie', frage: 'Fragewörter', zahl: 'Zahlen', zeit: 'Zeit & Datum',
   essen: 'Essen', trinken: 'Trinken', restaurant: 'Restaurant', laden: 'Einkaufen', weg: 'Weg & Richtung', bahn: 'Verkehr',
   hotel: 'Hotel', koerper: 'Körper & Gesundheit', wetter: 'Wetter', farbe: 'Farben', verb: 'Verben', adj: 'Adjektive',
-  ort: 'Orte', geld: 'Geld',
+  ort: 'Orte', geld: 'Geld', haus: 'Haus & Wohnen', natur: 'Natur & Tiere', arbeit: 'Arbeit & Sprache', freizeit: 'Freizeit', adv: 'Kleine Wörter',
 };
 export const themeName = (t) => THEMES[t] || (t.startsWith('satz-') ? 'Sätze: ' + t.slice(5) : t);
 

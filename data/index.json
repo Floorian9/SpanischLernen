@@ -14,6 +14,41 @@
    "f": "vocab/01.json",
    "t": "Basis 1",
    "n": 221
+  },
+  {
+   "id": "vocab-02",
+   "ty": "vocab",
+   "f": "vocab/02.json",
+   "t": "Basis 2",
+   "n": 229
+  },
+  {
+   "id": "vocab-03",
+   "ty": "vocab",
+   "f": "vocab/03.json",
+   "t": "Alltag 1",
+   "n": 235
+  },
+  {
+   "id": "vocab-04",
+   "ty": "vocab",
+   "f": "vocab/04.json",
+   "t": "Alltag 2",
+   "n": 227
+  },
+  {
+   "id": "vocab-05",
+   "ty": "vocab",
+   "f": "vocab/05.json",
+   "t": "Kleine Wörter, Arbeit, Freizeit",
+   "n": 134
+  },
+  {
+   "id": "vocab-06",
+   "ty": "vocab",
+   "f": "vocab/06.json",
+   "t": "Ergänzung",
+   "n": 171
   }
  ]
 }
