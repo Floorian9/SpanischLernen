@@ -51,6 +51,76 @@
    "n": 171
   },
   {
+   "id": "vocab-07",
+   "ty": "vocab",
+   "f": "vocab/07.json",
+   "t": "Aufbau 1",
+   "n": 71
+  },
+  {
+   "id": "vocab-08",
+   "ty": "vocab",
+   "f": "vocab/08.json",
+   "t": "Verben (Wortschatz)",
+   "n": 262
+  },
+  {
+   "id": "vocab-09",
+   "ty": "vocab",
+   "f": "vocab/09.json",
+   "t": "Eigenschaften und Wörtchen",
+   "n": 212
+  },
+  {
+   "id": "vocab-10",
+   "ty": "vocab",
+   "f": "vocab/10.json",
+   "t": "Beruf, Technik, Einkauf",
+   "n": 135
+  },
+  {
+   "id": "vocab-11",
+   "ty": "vocab",
+   "f": "vocab/11.json",
+   "t": "Natur, Freizeit, Gesundheit",
+   "n": 200
+  },
+  {
+   "id": "vocab-12",
+   "ty": "vocab",
+   "f": "vocab/12.json",
+   "t": "Länder, Familie, Zahlen, Zeit",
+   "n": 181
+  },
+  {
+   "id": "vocab-13",
+   "ty": "vocab",
+   "f": "vocab/13.json",
+   "t": "Gesellschaft, Verkehr, Alltag",
+   "n": 157
+  },
+  {
+   "id": "vocab-14",
+   "ty": "vocab",
+   "f": "vocab/14.json",
+   "t": "Küche, Essen, Haus",
+   "n": 180
+  },
+  {
+   "id": "vocab-15",
+   "ty": "vocab",
+   "f": "vocab/15.json",
+   "t": "Redewendungen und Fragen",
+   "n": 187
+  },
+  {
+   "id": "vocab-16",
+   "ty": "vocab",
+   "f": "vocab/16.json",
+   "t": "Ergänzung 2",
+   "n": 139
+  },
+  {
    "id": "verb-01",
    "ty": "verb",
    "f": "verbs/01.json",
