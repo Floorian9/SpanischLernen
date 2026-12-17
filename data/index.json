@@ -1,0 +1,19 @@
+{
+ "v": 1,
+ "p": [
+  {
+   "id": "vocab-s1",
+   "ty": "vocab",
+   "f": "vocab/survival.json",
+   "t": "Survival-Sätze",
+   "n": 30
+  },
+  {
+   "id": "vocab-01",
+   "ty": "vocab",
+   "f": "vocab/01.json",
+   "t": "Basis 1",
+   "n": 221
+  }
+ ]
+}
