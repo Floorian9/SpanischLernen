@@ -2,8 +2,9 @@ import { h, es, prefs, setPref, toast } from '../ui.js';
 import { canListen, micPanel, ERR } from '../speech.js';
 import { exportBackup, importBackup } from '../db.js';
 import { refreshCtx, session } from '../plan.js';
-import { item, splitId, loadAll } from '../content.js';
-import { getTts, setTts, MODELS, speak, estimate, preload, cacheStats, clearCache, listVoices } from '../tts.js';
+import { item, splitId } from '../content.js';
+import { courseTexts, TEST_TEXT } from '../course.js';
+import { getTts, setTts, MODELS, speak, estimate, preload, cacheStats, clearCache, listVoices, repoAudio } from '../tts.js';
 import { CONFIG } from '../../config.js';
 import { plain, formsText } from '../verbs.js';
 
@@ -48,30 +49,9 @@ function textsOf(cards) {
     if (it.ty === 'verb') out.push(formsText(it));
     if (it.p) out.push(it.p);
     if (Array.isArray(it.a)) out.push(...it.a);
+    if (it.ty === 'verb') out.push(...(it.f || []));
   }
   return out;
-}
-
-/** Alle Texte des Kurses, so wie die Ansichten sie abspielen (gleicher Text → gleicher Cache-Eintrag).
- *  Neue Ansichten mit speak() → hier ergänzen. */
-async function courseTexts() {
-  const out = [];
-  for (const { items } of await loadAll()) for (const it of items) {
-    if (it.ty === 'vocab') out.push(it.es, it.ex);
-    else if (it.ty === 'verb') out.push(it.es, plain(it.ex), formsText(it));
-    else if (it.ty === 'grammar') {
-      for (const s of it.sec || []) for (const [e] of s.ex || []) out.push(e);
-      for (const x of it.x || []) out.push(x.q.replace('___', x.a).replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*→\s*/, ', '));
-    }
-    else if (it.ty === 'drill') out.push(it.p, ...(it.a || []));
-    else if (it.ty === 'dialog') out.push(...(it.l || []).map((l) => l[1]));
-  }
-  try {
-    let mp = await (await fetch('data/minpairs.json')).json();
-    if (!Array.isArray(mp)) mp = mp.d || [];
-    for (const p of mp) out.push(p[0], p[1]);
-  } catch {}
-  return out.filter(Boolean);
 }
 
 async function ttsSection() {
@@ -90,10 +70,12 @@ async function ttsSection() {
     MODELS.map(([v, t]) => h('option', { value: v, selected: v === c.model }, t)));
   const bar = h('progress', { hidden: true, max: 1, value: 0 });
 
+  const repo = await repoAudio();
   async function refresh() {
     const s = await cacheStats();
-    status.textContent = (c.apiKey && c.voiceId ? 'ElevenLabs aktiv. ' : 'Ohne Key und Stimme spricht die Geräte-Stimme. ')
-      + `Cache: ${s.n} Clips, ${s.chars} Zeichen, ${fmtMB(s.bytes)}.`;
+    status.textContent = (repo.set.size ? `Kurs-Aufnahmen: ${repo.set.size.toLocaleString('de-DE')}${repo.name ? ' (Stimme ' + repo.name + ')' : ''}. ` : 'Noch keine Kurs-Aufnahmen. ')
+      + (c.apiKey && c.voiceId ? 'Eigener Key aktiv für Texte ohne Aufnahme. ' : 'Texte ohne Aufnahme spricht die Geräte-Stimme. ')
+      + `Auf dem Gerät: ${s.n.toLocaleString('de-DE')} Clips, ${fmtMB(s.bytes)}.`;
   }
   refresh();
 
@@ -102,21 +84,24 @@ async function ttsSection() {
     try { setVoices(await listVoices(c.apiKey)); toast('Stimmen geladen'); }
     catch (e) { toast('Stimmen laden fehlgeschlagen: ' + e.message + ' (Key ohne Recht „Stimmen lesen“? Dann Voice-ID in config.js voiceId eintragen)'); }
   };
-  const test = async () => { await speak('Hola, ¿cómo estás? Me gusta el español.'); refresh(); };
+  const test = async () => { await speak(TEST_TEXT); refresh(); };
 
   // Vorladen: heute (Karten der Tagessitzung) oder ganzer Kurs. Nur Fehlendes kostet Credits → jederzeit fortsetzbar.
   let ctl = null, lock = null;
   const credits = (n) => (c.model.includes('flash') ? Math.ceil(n / 2) : n).toLocaleString('de-DE');
   const pre = (btn, label, getTexts, what) => async () => {
     if (ctl) { if (btn.dataset.run) ctl.abort(); return; }
-    if (!c.apiKey || !c.voiceId) return toast('Key und Stimme fehlen');
     btn.textContent = 'Zähle …';
     const texts = await getTexts();
     const e = await estimate(texts);
     btn.textContent = label;
-    if (!e.todo) return toast(`Alles schon gespeichert (${e.n} Texte)`);
-    if (!confirm(`${what}: ${e.todo} von ${e.n} Texten fehlen noch, ${e.chars.toLocaleString('de-DE')} Zeichen ≈ ${credits(e.chars)} Credits.\n`
-      + 'Stimme und Modell danach nicht mehr wechseln, sonst wird neu erzeugt. Bildschirm bleibt an; Abbrechen und später Fortsetzen ist kostenlos. Jetzt laden?')) return;
+    if (!e.todo) return toast(e.none ? `Nichts zu laden: ${e.none} Texte ohne Aufnahme (Geräte-Stimme)` : `Alles schon gespeichert (${e.n} Texte)`);
+    const lines = [`${what}: ${e.todo.toLocaleString('de-DE')} von ${e.n.toLocaleString('de-DE')} Texten fehlen noch auf dem Gerät.`];
+    if (e.repo) lines.push(`• ${e.repo.toLocaleString('de-DE')} Kurs-Aufnahmen herunterladen (kostenlos, ca. ${Math.max(1, Math.round(e.repo * 12 / 1024))} MB – am besten im WLAN).`);
+    if (e.chars) lines.push(`• ${(e.todo - e.repo).toLocaleString('de-DE')} Texte über deinen Key: ${e.chars.toLocaleString('de-DE')} Zeichen ≈ ${credits(e.chars)} Credits. Stimme/Modell danach nicht wechseln.`);
+    if (e.none) lines.push(`• ${e.none.toLocaleString('de-DE')} Texte ohne Aufnahme → Geräte-Stimme.`);
+    lines.push('Bildschirm bleibt an; Abbrechen und später Fortsetzen ist kostenlos. Jetzt laden?');
+    if (!confirm(lines.join('\n'))) return;
     ctl = new AbortController();
     btn.dataset.run = '1';
     btn.textContent = 'Abbrechen';
@@ -138,17 +123,19 @@ async function ttsSection() {
   return [
     h('h3', {}, 'Sprachausgabe'),
     h('div', { class: 'card' },
-      row('API-Key', key),
-      row('Stimme', voice),
-      row('Modell', model),
+      h('div', { class: 'row' }, btnAll, h('button', { class: 'btn', onclick: test }, 'Testen')),
+      h('div', { class: 'row' }, btnPre),
+      h('details', { open: !!c.apiKey },
+        h('summary', {}, 'Eigener ElevenLabs-Key (optional)'),
+        h('p', { class: 'muted small' }, 'Nur nötig für Texte ohne Kurs-Aufnahme (z. B. neue Inhalte). Sonst spricht dort die Geräte-Stimme.'),
+        row('API-Key', key),
+        row('Stimme', voice),
+        row('Modell', model),
+        h('div', { class: 'row' }, h('button', { class: 'btn', onclick: loadVoices }, 'Stimmen laden'))),
       h('div', { class: 'row' },
-        h('button', { class: 'btn', onclick: loadVoices }, 'Stimmen laden'),
-        h('button', { class: 'btn', onclick: test }, 'Testen')),
-      h('div', { class: 'row' }, btnPre, btnAll),
-      h('div', { class: 'row' },
-        h('button', { class: 'btn', onclick: async () => { if (confirm('Gespeicherte Audio-Clips löschen? Neues Abspielen kostet wieder Credits.')) { await clearCache(); refresh(); } } }, 'Cache leeren')),
+        h('button', { class: 'btn', onclick: async () => { if (confirm('Auf dem Gerät gespeicherte Audios löschen? Kurs-Aufnahmen lassen sich kostenlos neu laden, über den Key erzeugte kosten wieder Credits.')) { await clearCache(); refresh(); } } }, 'Gespeicherte Audios löschen')),
       bar, status),
-    h('p', { class: 'muted small' }, 'Der Key bleibt nur auf diesem Gerät (IndexedDB, nicht im Backup). Am besten einen eigenen Key nur mit Text-to-Speech-Recht und Credit-Limit anlegen. Jeder Text wird nur einmal erzeugt und dann aus dem Cache gespielt; „Langsam“ nutzt dieselbe Aufnahme.'),
+    h('p', { class: 'muted small' }, '„Ganzen Kurs vorladen“ speichert alle Aufnahmen auf dem Gerät – danach läuft alles offline. Ein Key bleibt nur auf diesem Gerät (nicht im Backup); am besten nur mit Text-to-Speech-Recht und Credit-Limit. „Langsam“ nutzt dieselbe Aufnahme.'),
   ];
 }
 
@@ -196,6 +183,7 @@ export async function render(root) {
       h('div', { class: 'row' },
         h('button', { class: 'btn', onclick: doExport }, 'Exportieren'),
         h('button', { class: 'btn', onclick: () => file.click() }, 'Importieren'), file)),
+    h('div', { class: 'card' }, h('a', { class: 'btn wide', href: '#/help' }, 'Anleitung öffnen')),
     h('p', { class: 'muted' }, 'Version ' + CONFIG.version),
   );
 }

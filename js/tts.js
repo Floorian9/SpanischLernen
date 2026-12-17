@@ -1,4 +1,4 @@
-// Sprachausgabe: ElevenLabs (direkt aus dem Browser) + Audio-Cache in IndexedDB, Fallback speechSynthesis (es-ES).
+// Sprachausgabe: Kurs-Aufnahmen aus dem Repo, sonst eigener ElevenLabs-Key, sonst speechSynthesis (es-ES). Cache in IndexedDB.
 // Schnittstelle: speak(markup, {rate}) → Promise (endet nach dem Abspielen), stop().
 // Key/Stimme/Modell liegen in kv (apiKey, voiceId, ttsModel) – nie in config.js, nie im Backup (Key).
 import { get, put, getAll, clear, kvGet, kvSet } from './db.js';
@@ -32,13 +32,38 @@ export async function setTts(patch) {
 }
 const ready = (c) => !!(c.apiKey && c.voiceId);
 
-// ---------- Cache ----------
+// ---------- Quellen ----------
+// 1. Kurs-Aufnahmen im Repo: audio/<h>.mp3, h = sha256(Text) (16 Hex), Liste in audio/index.json (tools/audio.py).
+//    Kostenlos, für alle Geräte gleich. Beim Abspielen/Vorladen in IndexedDB (Key "s:<h>") abgelegt → offline.
+// 2. Eigener ElevenLabs-Key (für Texte ohne Repo-Aufnahme), Cache-Key = Hash aus Stimme|Modell|Text.
+// 3. Geräte-Stimme (speechSynthesis).
 const spoken = (text) => String(text || '').replace(/\s+/g, ' ').trim();
+const hex = (buf, n) => [...new Uint8Array(buf)].slice(0, n).map((b) => b.toString(16).padStart(2, '0')).join('');
+const sha = (s) => crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
 
-async function keyOf(c, text) {
-  const buf = new TextEncoder().encode(`${c.voiceId}|${c.model}|${text}`);
-  const d = await crypto.subtle.digest('SHA-256', buf);
-  return [...new Uint8Array(d)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
+async function keyOf(c, text) { return hex(await sha(`${c.voiceId}|${c.model}|${text}`), 16); }
+export async function hashOf(text) { return hex(await sha(spoken(text)), 8); }
+
+let repoP = null;
+/** Repo-Aufnahmen: {voice, model, set:Set<h>} (leer, wenn audio/index.json fehlt) */
+export function repoAudio() {
+  repoP ??= fetch('audio/index.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+    .then((j) => ({ voice: j.voice || '', name: j.name || '', model: j.model || '', set: new Set(j.h || []) }));
+  return repoP;
+}
+
+/** Quelle eines Textes: {k (IndexedDB-Key), h?, repo} oder null */
+async function sourceOf(c, text) {
+  const h = await hashOf(text);
+  if ((await repoAudio()).set.has(h)) return { k: 's:' + h, h, repo: true };
+  if (ready(c)) return { k: await keyOf(c, text), repo: false };
+  return null;
+}
+
+async function fetchRepo(h) {
+  const r = await fetch(`audio/${h}.mp3`);
+  if (!r.ok) { const e = new Error(`Aufnahme ${r.status}`); e.status = r.status; e.repo = true; throw e; }
+  return r.blob();
 }
 
 async function fetchMp3(c, text) {
@@ -60,20 +85,21 @@ async function fetchMp3(c, text) {
 }
 
 const inflight = new Map();
-/** Blob aus Cache oder (mit Key) von der API; null ohne Key. */
+/** Blob aus Cache, Repo oder (mit Key) von der API; null ohne Quelle. */
 async function audioFor(markup) {
   const c = await getTts();
   const text = spoken(markup);
-  if (!ready(c) || !text) return null;
-  const k = await keyOf(c, text);
-  const hit = await get('audio', k);
+  if (!text) return null;
+  const src = await sourceOf(c, text);
+  if (!src) return null;
+  const hit = await get('audio', src.k);
   if (hit) return hit.blob;
-  if (!inflight.has(k)) {
-    inflight.set(k, fetchMp3(c, text)
-      .then(async (blob) => { await put('audio', { k, blob, chars: text.length, ts: Date.now() }); return blob; })
-      .finally(() => inflight.delete(k)));
+  if (!inflight.has(src.k)) {
+    inflight.set(src.k, (src.repo ? fetchRepo(src.h) : fetchMp3(c, text))
+      .then(async (blob) => { await put('audio', { k: src.k, blob, chars: text.length, repo: src.repo, ts: Date.now() }); return blob; })
+      .finally(() => inflight.delete(src.k)));
   }
-  return inflight.get(k);
+  return inflight.get(src.k);
 }
 
 // ---------- Wiedergabe ----------
@@ -109,6 +135,7 @@ function warn(e) {
   console.warn('TTS:', e);
   if (Date.now() - lastErr < 30000) return;
   lastErr = Date.now();
+  if (e.repo) { toast('Audio: Aufnahme nicht ladbar – Geräte-Stimme'); return; }
   const bad = e.status === 401 || e.status === 403 || e.status === 404 || e.status === 422;
   toast(bad ? `Audio: ${e.message} – Fallback-Stimme` : 'Audio: keine Verbindung – Fallback-Stimme');
 }
@@ -140,32 +167,37 @@ export function stop() {
 }
 
 // ---------- Vorladen, Statistik, Test ----------
-/** Zählt, was für diese Texte noch fehlt: {n, todo, chars} (chars = Zeichen der noch nicht gecachten). */
+/** Was fehlt für diese Texte: {n, todo, repo (aus dem Repo, kostenlos), chars (Zeichen über den eigenen Key), none (keine Quelle)} */
 export async function estimate(markups) {
   const c = await getTts();
   const texts = [...new Set(markups.map(spoken).filter(Boolean))];
-  let todo = 0, chars = 0;
+  let todo = 0, repo = 0, chars = 0, none = 0;
   for (const t of texts) {
-    if (!(await get('audio', await keyOf(c, t)))) { todo++; chars += t.length; }
+    const src = await sourceOf(c, t);
+    if (!src) { none++; continue; }
+    if (await get('audio', src.k)) continue;
+    todo++;
+    if (src.repo) repo++; else chars += t.length;
   }
-  return { n: texts.length, todo, chars };
+  return { n: texts.length, todo, repo, chars, none };
 }
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-/** Lädt fehlende Texte mit `par` parallelen Anfragen. onProgress(done, total, failed).
- *  429/5xx → kurz warten und bis zu 4× wiederholen. 401/403 (Key, Rechte, Credits) → Abbruch mit Fehler.
- *  Andere Fehler zählen als failed, der Rest läuft weiter. Bereits gecachte Texte kosten nichts → jederzeit fortsetzbar.
- *  Ergebnis: {done, failed, total} */
-export async function preload(markups, onProgress, signal, par = 3) {
+/** Lädt fehlende Texte mit `par` parallelen Anfragen (Repo-Aufnahmen kostenlos, Rest über den eigenen Key).
+ *  Texte ohne Quelle werden übersprungen. 429/5xx/Netz → kurz warten, bis zu 4× wiederholen.
+ *  401/403 (Key, Rechte, Credits) → Abbruch mit Fehler. Bereits gespeicherte Texte kosten nichts → jederzeit fortsetzbar.
+ *  onProgress(done, total, failed). Ergebnis: {done, failed, total} */
+export async function preload(markups, onProgress, signal, par = 4) {
   const c = await getTts();
-  if (!ready(c)) throw new Error('Key oder Stimme fehlt.');
-  const texts = [...new Set(markups.map(spoken).filter(Boolean))];
+  const all = [...new Set(markups.map(spoken).filter(Boolean))];
+  const texts = [];
+  for (const t of all) if (await sourceOf(c, t)) texts.push(t);
   let i = 0, done = 0, failed = 0, fatal = null;
   async function one(t) {
     for (let tries = 0; ; tries++) {
-      try { if (!(await get('audio', await keyOf(c, t)))) await audioFor(t); return true; }
+      try { await audioFor(t); return true; }
       catch (e) {
-        if (e.status === 401 || e.status === 403) { fatal = e; return false; }
+        if (!e.repo && (e.status === 401 || e.status === 403)) { fatal = e; return false; }
         if (!navigator.onLine) { fatal = new Error('Keine Internetverbindung'); return false; }
         const retry = e.status === 429 || e.status >= 500 || !e.status;
         if (!retry || tries >= 4 || signal?.aborted) { console.warn('Vorladen:', t, e); return false; }
@@ -177,7 +209,8 @@ export async function preload(markups, onProgress, signal, par = 3) {
     while (!fatal && !signal?.aborted && i < texts.length) {
       const t = texts[i++];
       if (!(await one(t))) failed++;
-      onProgress?.(++done, texts.length, failed);
+      done++;
+      onProgress?.(done, texts.length, failed);
     }
   }
   await Promise.all(Array.from({ length: Math.max(1, par) }, worker));
@@ -187,7 +220,7 @@ export async function preload(markups, onProgress, signal, par = 3) {
 
 export async function cacheStats() {
   const all = await getAll('audio');
-  return { n: all.length, chars: all.reduce((s, a) => s + (a.chars || 0), 0), bytes: all.reduce((s, a) => s + (a.blob?.size || 0), 0) };
+  return { n: all.length, repo: all.filter((a) => a.repo).length, chars: all.reduce((s, a) => s + (a.repo ? 0 : a.chars || 0), 0), bytes: all.reduce((s, a) => s + (a.blob?.size || 0), 0) };
 }
 export const clearCache = () => clear('audio');
 

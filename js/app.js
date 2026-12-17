@@ -17,6 +17,7 @@ const ROUTES = {
   minpairs: ['Minimalpaare', '👂'],
   diktat: ['Diktat', '✍️'],
   stats: ['Statistik', '📊'],
+  help: ['Anleitung', '❓'],
   settings: ['Mehr', '⚙️'],
 };
 const NAV = ['home', 'review', 'vocab', 'stats', 'settings'];

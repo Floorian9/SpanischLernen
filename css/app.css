@@ -255,3 +255,9 @@ ul.plain li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .dk-keys .btn { min-width: 40px; font-size: 1.1rem; }
 .dk-yours { font-size: 1.2rem; }
 .dk-bad { color: var(--accent); text-decoration: underline wavy; }
+
+/* Anleitung */
+.help { padding-top: 4px; padding-bottom: 4px; }
+.help summary { color: var(--fg); }
+.help ul { padding-left: 20px; margin: 4px 0 8px; }
+.help li { margin: 4px 0; }

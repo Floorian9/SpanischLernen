@@ -23,5 +23,5 @@ Modelle: Wortschatz/Verben-Daten = Sonnet/Mittel; Grammatik, Dialoge, Drills, Ge
 
 ## §5 Hinweise
 - Ränge bei Wörtern = Reihenfolge im Paket (keine echte Frequenzliste).
-- Neue Ansichten mit speak() → Texte in settings.js `courseTexts()` ergänzen (Vorladen).
+- Neue Ansichten mit speak() → Texte in js/course.js `courseTexts()` UND tools/audio.py `course_texts()` ergänzen (Vorladen, Repo-Aufnahmen).
 - Neue JS-Dateien in sw.js SHELL eintragen, Version in config.js erhöhen.

@@ -4,12 +4,12 @@ const V = new URL(self.location.href).searchParams.get('v') || '0';
 const CACHE = 'es-' + V;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'config.js', 'css/app.css',
-  'js/app.js', 'js/ui.js', 'js/db.js', 'js/es.js', 'js/srs.js', 'js/plan.js', 'js/content.js', 'js/tts.js', 'js/speech.js', 'js/lesson.js', 'js/verbs.js',
-  'js/views/home.js', 'js/views/review.js', 'js/views/vocab.js', 'js/views/stats.js', 'js/views/settings.js', 'js/views/verbs.js', 'js/views/grammar.js', 'js/views/dialog.js', 'js/views/shadow.js', 'js/views/drill.js', 'js/views/minpairs.js', 'js/views/diktat.js',
+  'js/app.js', 'js/ui.js', 'js/db.js', 'js/es.js', 'js/srs.js', 'js/plan.js', 'js/content.js', 'js/tts.js', 'js/speech.js', 'js/lesson.js', 'js/verbs.js', 'js/course.js',
+  'js/views/home.js', 'js/views/review.js', 'js/views/vocab.js', 'js/views/stats.js', 'js/views/settings.js', 'js/views/verbs.js', 'js/views/grammar.js', 'js/views/dialog.js', 'js/views/shadow.js', 'js/views/drill.js', 'js/views/minpairs.js', 'js/views/diktat.js', 'js/views/help.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'data/index.json',
 ];
-const OPTIONAL = ['data/minpairs.json'];
+const OPTIONAL = ['data/minpairs.json', 'audio/index.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -54,6 +54,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(r.url);
   if (r.method !== 'GET' || url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/config.js')) { e.respondWith(networkFirst(r)); return; }
+  // Kurs-Aufnahmen speichert die App selbst in IndexedDB (tts.js) → hier nicht doppelt cachen.
+  if (url.pathname.endsWith('.mp3')) return;
   e.respondWith((async () => {
     const hit = await caches.match(r);
     if (hit) return hit;

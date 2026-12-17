@@ -2,6 +2,7 @@
 import { h } from '../ui.js';
 import { dailyPlan } from '../plan.js';
 import { CONFIG } from '../../config.js';
+import { kvGet } from '../db.js';
 
 const TILES = [
   ['vocab', 'Wörter', 'Wortschatz nach Thema'],
@@ -13,6 +14,7 @@ const TILES = [
   ['minpairs', 'Minimalpaare', 'Ähnliche Laute hören'],
   ['diktat', 'Diktat', 'Hören & aufschreiben'],
   ['stats', 'Statistik', 'Streak & Fortschritt'],
+  ['help', 'Anleitung', 'So funktioniert die App'],
 ];
 
 const step = (done, title, sub, href) => {
@@ -30,7 +32,11 @@ export async function render(root) {
   const reviewsDone = p.due === 0;
   const newDone = p.newAvail === 0;
 
+  const helpSeen = await kvGet('helpSeen', 0);
   root.append(
+    helpSeen ? '' : h('a', { class: 'card step', href: '#/help' },
+      h('span', { class: 'grow' }, h('b', {}, 'Neu hier? Kurze Anleitung'), h('small', { class: 'muted' }, 'Tagesablauf, Bewerten, Audio offline, App installieren')),
+      h('span', { class: 'muted' }, '›')),
     h('div', { class: 'card hero' },
       h('div', { class: 'row' },
         h('div', {}, h('div', { class: 'muted small' }, 'Tagesziel'),
