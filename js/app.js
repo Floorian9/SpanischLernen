@@ -14,6 +14,8 @@ const ROUTES = {
   dialog: ['Dialoge', '💬'],
   shadow: ['Shadowing', '🗣️'],
   drill: ['Antwort-Drill', '💡'],
+  minpairs: ['Minimalpaare', '👂'],
+  diktat: ['Diktat', '✍️'],
   stats: ['Statistik', '📊'],
   settings: ['Mehr', '⚙️'],
 };

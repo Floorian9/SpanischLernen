@@ -66,6 +66,11 @@ async function courseTexts() {
     else if (it.ty === 'drill') out.push(it.p, ...(it.a || []));
     else if (it.ty === 'dialog') out.push(...(it.l || []).map((l) => l[1]));
   }
+  try {
+    let mp = await (await fetch('data/minpairs.json')).json();
+    if (!Array.isArray(mp)) mp = mp.d || [];
+    for (const p of mp) out.push(p[0], p[1]);
+  } catch {}
   return out.filter(Boolean);
 }
 

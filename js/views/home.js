@@ -10,6 +10,8 @@ const TILES = [
   ['dialog', 'Dialoge', 'Rollenspiel & Shadowing'],
   ['shadow', 'Shadowing', 'Nachsprechen'],
   ['drill', 'Antworten', 'Auf Fragen reagieren'],
+  ['minpairs', 'Minimalpaare', 'Ähnliche Laute hören'],
+  ['diktat', 'Diktat', 'Hören & aufschreiben'],
   ['stats', 'Statistik', 'Streak & Fortschritt'],
 ];
 
