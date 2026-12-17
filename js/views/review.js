@@ -5,9 +5,10 @@ import { preview, fmtWait, NEW, LEARN, RELEARN, MIN } from '../srs.js';
 import { item, splitId, allItems } from '../content.js';
 import { speak, stop } from '../tts.js';
 import { canListen, micPanel, suggest, abortListen } from '../speech.js';
+import { tasks, taskForm, conjTable, gradeOf, plain } from '../verbs.js';
 
 const GRADES = [[1, 'Nochmal'], [2, 'Schwer'], [3, 'Gut'], [4, 'Leicht']];
-const TYPE = { h: 'Hören', s: 'Sprechen', l: 'Lesen' };
+const TYPE = { h: 'Hören', s: 'Sprechen', l: 'Lesen', c: 'Konjugation' };
 const AHEAD = 20 * MIN;   // Lernkarten bis 20 Min vorziehen, wenn sonst nichts mehr da ist
 
 let cur = null;
@@ -204,6 +205,30 @@ function show(s, c) {
     } else {
       act.append(revealBtn(drill ? 'Antworten zeigen' : 'Aufdecken', () => open(3)));
     }
+    return;
+  }
+
+  // Konjugation: Lückensatz + eine weitere Person tippen; die Prüfung schlägt die Bewertung vor
+  if (ty === 'c') {
+    const list = tasks(it, 2);
+    front.append(h('div', { class: 'center' }, es(it.es, 'es big')), h('p', { class: 'de center' }, it.de),
+      h('p', { class: 'muted center small' }, 'Setze die richtige Form ein.'));
+    const form = taskForm(it, list, (res) => {
+      const g = gradeOf(res);
+      const ex = plain(it.ex);
+      reveal(g, [conjTable(it, list.map((t) => t.p)),
+        ex ? h('div', { class: 'rv-ex' }, h('div', { class: 'rv-exline' }, es(ex),
+          h('button', { class: 'btn icon sm', 'aria-label': 'Beispiel anhören', onclick: () => speak(ex) }, '🔊')),
+        h('p', { class: 'muted' }, it.exDe)) : null,
+        unsure(it)]);
+      if (ex) speak(ex);
+    });
+    front.append(form.el);
+    act.append(h('div', { class: 'row-btns' },
+      h('button', { class: 'btn ghost', onclick: () => form.check(true) }, 'Weiß nicht'),
+      h('button', { class: 'btn primary', onclick: () => form.check() }, 'Prüfen')));
+    s.onKey = null;
+    setTimeout(() => form.focus(), 50);
     return;
   }
 

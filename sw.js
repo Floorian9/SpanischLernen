@@ -4,8 +4,8 @@ const V = new URL(self.location.href).searchParams.get('v') || '0';
 const CACHE = 'es-' + V;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'config.js', 'css/app.css',
-  'js/app.js', 'js/ui.js', 'js/db.js', 'js/es.js', 'js/srs.js', 'js/plan.js', 'js/content.js', 'js/tts.js', 'js/speech.js', 'js/lesson.js',
-  'js/views/home.js', 'js/views/review.js', 'js/views/vocab.js', 'js/views/stats.js', 'js/views/settings.js',
+  'js/app.js', 'js/ui.js', 'js/db.js', 'js/es.js', 'js/srs.js', 'js/plan.js', 'js/content.js', 'js/tts.js', 'js/speech.js', 'js/lesson.js', 'js/verbs.js',
+  'js/views/home.js', 'js/views/review.js', 'js/views/vocab.js', 'js/views/stats.js', 'js/views/settings.js', 'js/views/verbs.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'data/index.json',
 ];

@@ -9,6 +9,7 @@ const ROUTES = {
   home: ['Start', '🏠'],
   review: ['Üben', '🔁'],
   vocab: ['Wörter', '📖'],
+  verbs: ['Verben', '🔤'],
   stats: ['Statistik', '📊'],
   settings: ['Mehr', '⚙️'],
 };

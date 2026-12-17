@@ -49,6 +49,13 @@
    "f": "vocab/06.json",
    "t": "Ergänzung",
    "n": 171
+  },
+  {
+   "id": "verb-01",
+   "ty": "verb",
+   "f": "verbs/01.json",
+   "t": "Verben 1",
+   "n": 117
   }
  ]
 }

@@ -5,6 +5,7 @@ import { refreshCtx, session } from '../plan.js';
 import { item, splitId, loadAll } from '../content.js';
 import { getTts, setTts, MODELS, speak, estimate, preload, cacheStats, clearCache, listVoices } from '../tts.js';
 import { CONFIG } from '../../config.js';
+import { plain, formsText } from '../verbs.js';
 
 const sel = (key, label, opts, num = false) => {
   const s = h('select', { 'aria-label': label, onchange: async () => { await setPref(key, num ? +s.value : s.value); await refreshCtx(); } },
@@ -43,7 +44,8 @@ function textsOf(cards) {
     const it = item(splitId(c.id)[0]);
     if (!it) continue;
     if (it.es) out.push(it.es);
-    if (it.ex) out.push(it.ex);
+    if (it.ex) out.push(plain(it.ex));
+    if (it.ty === 'verb') out.push(formsText(it));
     if (it.p) out.push(it.p);
     if (Array.isArray(it.a)) out.push(...it.a);
   }
@@ -56,6 +58,7 @@ async function courseTexts() {
   const out = [];
   for (const { items } of await loadAll()) for (const it of items) {
     if (it.ty === 'vocab') out.push(it.es, it.ex);
+    else if (it.ty === 'verb') out.push(it.es, plain(it.ex), formsText(it));
     else if (it.ty === 'drill') out.push(it.p, ...(it.a || []));
     else if (it.ty === 'dialog') out.push(...(it.l || []).map((l) => l[1]));
   }

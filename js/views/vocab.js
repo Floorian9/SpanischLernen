@@ -63,7 +63,7 @@ export async function render(root) {
       body);
     det.addEventListener('toggle', () => {
       if (!det.open || body.childElementCount) return;
-      body.append(
+      body.append(...[
         h('div', { class: 'row-btns', style: 'justify-content:flex-start;margin:0 0 8px' },
           h('button', { class: 'btn icon sm', 'aria-label': 'Anhören', onclick: () => speak(w.es) }, '🔊'),
           h('button', { class: 'btn sm', onclick: () => speak(w.es, { rate: 0.75 }) }, 'langsam')),
@@ -74,7 +74,7 @@ export async function render(root) {
           await addCards([w.id + ':' + NEW_TYPE.vocab]);
           cards.set(w.id + ':' + NEW_TYPE.vocab, { id: w.id + ':' + NEW_TYPE.vocab, st: NEW });
           e.target.replaceWith(h('span', { class: 'muted small' }, '✓ Karte angelegt – kommt bei den neuen Karten.'));
-        } }, 'Als Karte anlegen'));
+        } }, 'Als Karte anlegen')].filter(Boolean));
     });
     return det;
   }

@@ -53,7 +53,7 @@ export async function render(root) {
 
   const days = [0, 1, 2, 3, 4, 5, 6].map((i) => i === 0 ? 'heute' : WD[new Date(shiftDay(dayKey(), i) + 'T12:00').getDay()]);
 
-  const TY = { h: 'Hören', s: 'Sprechen', l: 'Lesen' };
+  const TY = { h: 'Hören', s: 'Sprechen', l: 'Lesen', c: 'Konjugation' };
   const types = Object.keys(cc.byType).sort();
 
   root.append(

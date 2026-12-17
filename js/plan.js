@@ -114,19 +114,31 @@ export async function newCards(limit) {
   const have = new Set(all.map((c) => c.id));
   const out = all.filter((c) => (c.st || NEW) === NEW && !c.susp && contentOk(c))
     .sort((a, b) => (a.due || 0) - (b.due || 0)).slice(0, limit);
+  // Ungesehene Inhalte je Strom in Paketreihenfolge; Verben bekommen einen festen Anteil, damit sie nicht erst
+  // nach dem ganzen Wortschatz drankommen.
+  const verbs = [], rest = [];
   for (const { p, items } of await loadAll()) {
     const ty = NEW_TYPE[p.ty];
-    if (!ty || p.off || out.length >= limit) continue;
+    if (!ty || p.off) continue;
     for (const it of items) {
       const id = `${it.id}:${ty}`;
-      if (have.has(id)) continue;
-      out.push({ id, st: NEW, reps: 0 });
-      have.add(id);
-      if (out.length >= limit) break;
+      if (!have.has(id)) (p.ty === 'verb' ? verbs : rest).push(id);
     }
   }
+  const free = limit - out.length;
+  if (free <= 0) return out;
+  const nv = Math.min(verbs.length, Math.max(free >= 3 ? 1 : 0, Math.round(free * VERB_SHARE)));
+  const pickV = verbs.slice(0, nv);
+  const pickR = rest.slice(0, free - nv);
+  if (pickR.length < free - nv) pickV.push(...verbs.slice(nv, nv + free - nv - pickR.length));
+  // Verben gleichmäßig einstreuen
+  const step = pickV.length ? (pickR.length + pickV.length) / pickV.length : 0;
+  const mixed = [...pickR];
+  pickV.forEach((id, i) => mixed.splice(Math.min(mixed.length, Math.floor(step * (i + 1)) - 1), 0, id));
+  for (const id of mixed) out.push({ id, st: NEW, reps: 0 });
   return out;
 }
+const VERB_SHARE = 0.3;
 
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 

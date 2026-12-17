@@ -5,6 +5,7 @@ import { CONFIG } from '../../config.js';
 
 const TILES = [
   ['vocab', 'Wörter', 'Wortschatz nach Thema'],
+  ['verbs', 'Verben', 'Konjugation üben'],
   ['stats', 'Statistik', 'Streak & Fortschritt'],
 ];
 

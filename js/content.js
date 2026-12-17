@@ -5,7 +5,7 @@ const FIELDS = {
   vocab: ['id', 'es', 'de', 't', 'r', 'ex', 'exDe', 'u'],
 };
 /** Kartentyp, mit dem neue Inhalte starten */
-export const NEW_TYPE = { vocab: 'h', drill: 's' };
+export const NEW_TYPE = { vocab: 'h', verb: 'c', drill: 's' };
 
 let idxP = null;
 const packs = new Map();
