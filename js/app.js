@@ -13,6 +13,7 @@ const ROUTES = {
   grammar: ['Grammatik', '📘'],
   dialog: ['Dialoge', '💬'],
   shadow: ['Shadowing', '🗣️'],
+  drill: ['Antwort-Drill', '💡'],
   stats: ['Statistik', '📊'],
   settings: ['Mehr', '⚙️'],
 };

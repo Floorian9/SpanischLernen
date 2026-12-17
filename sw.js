@@ -5,7 +5,7 @@ const CACHE = 'es-' + V;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'config.js', 'css/app.css',
   'js/app.js', 'js/ui.js', 'js/db.js', 'js/es.js', 'js/srs.js', 'js/plan.js', 'js/content.js', 'js/tts.js', 'js/speech.js', 'js/lesson.js', 'js/verbs.js',
-  'js/views/home.js', 'js/views/review.js', 'js/views/vocab.js', 'js/views/stats.js', 'js/views/settings.js', 'js/views/verbs.js', 'js/views/grammar.js', 'js/views/dialog.js', 'js/views/shadow.js',
+  'js/views/home.js', 'js/views/review.js', 'js/views/vocab.js', 'js/views/stats.js', 'js/views/settings.js', 'js/views/verbs.js', 'js/views/grammar.js', 'js/views/dialog.js', 'js/views/shadow.js', 'js/views/drill.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'data/index.json',
 ];

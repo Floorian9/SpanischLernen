@@ -96,6 +96,7 @@ body.no-romaji .romaji { display: none; }
 .rv-ex { text-align: left; background: var(--bg); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
 .rv-ex .es, .rv-exline .es { font-size: 1.15rem; }
 .rv-exline { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+.rv-exline > div > small { display: block; margin-top: 2px; }
 .kanji-big { font-size: 5rem; line-height: 1.2; text-align: center; }
 .kj-grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; text-align: left; max-width: 320px; margin: 0 auto 8px; font-size: 1.1rem; }
 .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }

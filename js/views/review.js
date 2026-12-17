@@ -84,7 +84,7 @@ function drillBack(it) {
     es(it.p),
     h('p', { class: 'muted' }, it.pDe),
     h('h3', {}, 'Mögliche Antworten'),
-    ...(it.a || []).map((a) => h('div', { class: 'rv-exline' }, es(a),
+    ...(it.a || []).map((a, i) => h('div', { class: 'rv-exline' }, h('div', {}, es(a), it.aDe?.[i] ? h('small', { class: 'muted' }, it.aDe[i]) : null),
       h('button', { class: 'btn icon sm', 'aria-label': 'Antwort anhören', onclick: () => speak(a) }, '🔊'))),
     unsure(it),
   ];

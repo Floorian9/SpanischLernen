@@ -114,31 +114,39 @@ export async function newCards(limit) {
   const have = new Set(all.map((c) => c.id));
   const out = all.filter((c) => (c.st || NEW) === NEW && !c.susp && contentOk(c))
     .sort((a, b) => (a.due || 0) - (b.due || 0)).slice(0, limit);
-  // Ungesehene Inhalte je Strom in Paketreihenfolge; Verben bekommen einen festen Anteil, damit sie nicht erst
-  // nach dem ganzen Wortschatz drankommen.
-  const verbs = [], rest = [];
+  // Ungesehene Inhalte je Strom in Paketreihenfolge; Verben und Drills bekommen einen festen Anteil, damit sie
+  // nicht erst nach dem ganzen Wortschatz drankommen.
+  const streams = { rest: [] };
+  for (const [k] of SHARES) streams[k] = [];
   for (const { p, items } of await loadAll()) {
     const ty = NEW_TYPE[p.ty];
     if (!ty || p.off) continue;
     for (const it of items) {
       const id = `${it.id}:${ty}`;
-      if (!have.has(id)) (p.ty === 'verb' ? verbs : rest).push(id);
+      if (!have.has(id)) (streams[p.ty] || streams.rest).push(id);
     }
   }
   const free = limit - out.length;
   if (free <= 0) return out;
-  const nv = Math.min(verbs.length, Math.max(free >= 3 ? 1 : 0, Math.round(free * VERB_SHARE)));
-  const pickV = verbs.slice(0, nv);
-  const pickR = rest.slice(0, free - nv);
-  if (pickR.length < free - nv) pickV.push(...verbs.slice(nv, nv + free - nv - pickR.length));
-  // Verben gleichmäßig einstreuen
-  const step = pickV.length ? (pickR.length + pickV.length) / pickV.length : 0;
-  const mixed = [...pickR];
-  pickV.forEach((id, i) => mixed.splice(Math.min(mixed.length, Math.floor(step * (i + 1)) - 1), 0, id));
+  const picks = SHARES.map(([k, share, minFree]) => {
+    const n = Math.min(streams[k].length, Math.max(free >= minFree ? 1 : 0, Math.round(free * share)));
+    return streams[k].splice(0, n);
+  });
+  let left = free - picks.reduce((n, x) => n + x.length, 0);
+  const mixed = streams.rest.slice(0, left);
+  left -= mixed.length;
+  // Reicht der Rest nicht, mit Verben/Drills auffüllen
+  picks.forEach((x, i) => { const more = streams[SHARES[i][0]].splice(0, Math.max(0, left)); x.push(...more); left -= more.length; });
+  // Gleichmäßig einstreuen
+  for (const pick of picks) {
+    const step = pick.length ? (mixed.length + pick.length) / pick.length : 0;
+    pick.forEach((id, i) => mixed.splice(Math.min(mixed.length, Math.floor(step * (i + 1)) - 1), 0, id));
+  }
   for (const id of mixed) out.push({ id, st: NEW, reps: 0 });
   return out;
 }
-const VERB_SHARE = 0.3;
+/** [Pakettyp, Anteil an neuen Karten, ab so vielen freien Plätzen mindestens 1] */
+const SHARES = [['verb', 0.3, 3], ['drill', 0.15, 5]];
 
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 

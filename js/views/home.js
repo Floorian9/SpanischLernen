@@ -9,6 +9,7 @@ const TILES = [
   ['grammar', 'Grammatik', 'Mini-Lektionen'],
   ['dialog', 'Dialoge', 'Rollenspiel & Shadowing'],
   ['shadow', 'Shadowing', 'Nachsprechen'],
+  ['drill', 'Antworten', 'Auf Fragen reagieren'],
   ['stats', 'Statistik', 'Streak & Fortschritt'],
 ];
 

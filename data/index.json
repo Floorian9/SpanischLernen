@@ -70,6 +70,13 @@
    "f": "dialogs/01.json",
    "t": "Dialoge 1",
    "n": 12
+  },
+  {
+   "id": "drill-01",
+   "ty": "drill",
+   "f": "drills/01.json",
+   "t": "Antwort-Drill 1",
+   "n": 50
   }
  ]
 }
