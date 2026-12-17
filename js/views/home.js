@@ -6,6 +6,7 @@ import { CONFIG } from '../../config.js';
 const TILES = [
   ['vocab', 'Wörter', 'Wortschatz nach Thema'],
   ['verbs', 'Verben', 'Konjugation üben'],
+  ['grammar', 'Grammatik', 'Mini-Lektionen'],
   ['stats', 'Statistik', 'Streak & Fortschritt'],
 ];
 
@@ -41,6 +42,7 @@ export async function render(root) {
     h('div', { class: 'card steps' },
       step(reviewsDone, 'Wiederholungen', p.due ? `${p.due} fällig` : 'keine fällig', p.due ? '#/review' : null),
       step(newDone, 'Neue Karten', `${p.newDone} gelernt` + (p.newAvail ? ` · ${p.newAvail} offen` : ''), p.newAvail ? '#/review' : null),
+      step(!!p.flags.lesson, 'Mini-Lektion', p.flags.lesson ? 'erledigt' : 'eine Grammatik-Lektion', '#/grammar/next'),
       ),
     p.leeches ? h('a', { class: 'card step warn-card', href: '#/review/leech' },
       h('span', { class: 'grow' }, h('b', {}, `Problemkarten (${p.leeches})`), h('small', { class: 'muted' }, 'Eigene Übungsrunde')),

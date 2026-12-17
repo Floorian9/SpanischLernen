@@ -232,3 +232,16 @@ ul.plain li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .cj-table td { font-size: 1.1rem; padding: 4px 6px; }
 .cj-table tr + tr th, .cj-table tr + tr td { border-top: 1px solid var(--line); }
 .cj-table tr.on td { font-weight: 700; color: var(--ok); }
+
+/* Grammatik */
+.gr-sec h3 { margin-top: 0; }
+.gr-ex { display: grid; gap: 6px; margin-top: 8px; }
+.gr-ex small { display: block; }
+.gr-q { font-size: 1.3rem; text-align: center; line-height: 1.6; margin: 8px 0; }
+.gr-slot { display: inline-block; min-width: 3em; padding: 0 6px; border-bottom: 2px solid var(--line); font-weight: 600; }
+.gr-slot.ok { color: var(--ok); border-color: var(--ok); }
+.gr-slot.accent { color: var(--warn); border-color: var(--warn); }
+.gr-slot.bad { color: var(--accent); border-color: var(--accent); }
+.gr-in { width: 100%; margin: 8px 0; }
+.gr-fb { border-top: 1px dashed var(--line); margin-top: 12px; padding-top: 8px; }
+.ok-text { color: var(--ok); font-weight: 600; }

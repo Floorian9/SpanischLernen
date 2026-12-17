@@ -56,6 +56,13 @@
    "f": "verbs/01.json",
    "t": "Verben 1",
    "n": 117
+  },
+  {
+   "id": "gram-01",
+   "ty": "grammar",
+   "f": "grammar/01.json",
+   "t": "Grammatik 1",
+   "n": 10
   }
  ]
 }

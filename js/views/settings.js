@@ -59,6 +59,10 @@ async function courseTexts() {
   for (const { items } of await loadAll()) for (const it of items) {
     if (it.ty === 'vocab') out.push(it.es, it.ex);
     else if (it.ty === 'verb') out.push(it.es, plain(it.ex), formsText(it));
+    else if (it.ty === 'grammar') {
+      for (const s of it.sec || []) for (const [e] of s.ex || []) out.push(e);
+      for (const x of it.x || []) out.push(x.q.replace('___', x.a).replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*→\s*/, ', '));
+    }
     else if (it.ty === 'drill') out.push(it.p, ...(it.a || []));
     else if (it.ty === 'dialog') out.push(...(it.l || []).map((l) => l[1]));
   }

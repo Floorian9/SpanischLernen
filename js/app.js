@@ -10,6 +10,7 @@ const ROUTES = {
   review: ['Üben', '🔁'],
   vocab: ['Wörter', '📖'],
   verbs: ['Verben', '🔤'],
+  grammar: ['Grammatik', '📘'],
   stats: ['Statistik', '📊'],
   settings: ['Mehr', '⚙️'],
 };

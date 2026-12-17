@@ -1,0 +1,198 @@
+{"d": [
+{"id": "g01", "t": "Artikel & Genus", "s": "el, la, un, una, Plural",
+ "sec": [
+  {"h": "Männlich oder weiblich", "p": "Jedes Nomen hat ein Genus. Männlich: *el* (Plural *los*), weiblich: *la* (Plural *las*). Faustregel: Endung -o meist männlich, -a meist weiblich. In der App ist el blau und la rot.",
+   "ex": [["el libro", "das Buch"], ["la casa", "das Haus"], ["los libros", "die Bücher"], ["las casas", "die Häuser"]]},
+  {"h": "Ausnahmen merken", "p": "Wörter auf *-ción* und *-dad* sind weiblich. Viele Wörter auf *-ma* sind männlich. Ein paar wichtige Ausnahmen lernt man am besten gleich mit Artikel.",
+   "ex": [["la estación", "der Bahnhof"], ["la ciudad", "die Stadt"], ["el problema", "das Problem"], ["el día", "der Tag"], ["la mano", "die Hand"], ["la foto", "das Foto"]]},
+  {"h": "Unbestimmter Artikel", "p": "*un* (männlich), *una* (weiblich). Im Plural bedeuten *unos / unas* „einige“.",
+   "ex": [["un café", "ein Kaffee"], ["una cerveza", "ein Bier"], ["unos amigos", "einige Freunde"]]},
+  {"h": "Plural", "p": "Endet das Wort auf einen Vokal: *+s*. Auf einen Konsonanten: *+es*. Aus *-z* wird *-ces*.",
+   "ex": [["la mesa – las mesas", "der Tisch – die Tische"], ["el hotel – los hoteles", "das Hotel – die Hotels"], ["la luz – las luces", "das Licht – die Lichter"]]}
+ ],
+ "x": [
+  {"q": "___ casa", "o": ["el", "la"], "a": "la", "de": "das Haus"},
+  {"q": "___ problema", "o": ["el", "la"], "a": "el", "de": "das Problem"},
+  {"q": "___ estación", "o": ["el", "la"], "a": "la", "de": "der Bahnhof"},
+  {"q": "___ día", "o": ["el", "la"], "a": "el", "de": "der Tag"},
+  {"q": "___ ciudad", "o": ["el", "la"], "a": "la", "de": "die Stadt"},
+  {"q": "___ manos", "o": ["los", "las"], "a": "las", "de": "die Hände"},
+  {"q": "Quiero ___ café.", "o": ["un", "una"], "a": "un", "de": "Ich möchte einen Kaffee."},
+  {"q": "Quiero ___ cerveza.", "o": ["un", "una"], "a": "una", "de": "Ich möchte ein Bier."},
+  {"q": "el hotel → los ___", "a": "hoteles", "de": "die Hotels"},
+  {"q": "la luz → las ___", "a": "luces", "de": "die Lichter"}
+ ]},
+{"id": "g02", "t": "ser und estar", "s": "Zwei Verben für „sein“",
+ "sec": [
+  {"h": "ser: was etwas ist", "p": "*ser* für Herkunft, Beruf, Eigenschaften, Uhrzeit und Preise.",
+   "ex": [["Soy alemán.", "Ich bin Deutscher."], ["Es médico.", "Er ist Arzt."], ["La casa es grande.", "Das Haus ist groß."], ["Son las tres.", "Es ist drei Uhr."], ["Son veinte euros.", "Das macht zwanzig Euro."]]},
+  {"h": "estar: wo und wie", "p": "*estar* für den Ort und für Zustände im Moment, auch das Befinden.",
+   "ex": [["Estoy en Madrid.", "Ich bin in Madrid."], ["¿Cómo estás? – Estoy bien.", "Wie geht's? – Mir geht's gut."], ["La sopa está fría.", "Die Suppe ist kalt."], ["El museo está cerca.", "Das Museum ist in der Nähe."]]},
+  {"h": "Achtung: andere Bedeutung", "p": "Bei manchen Adjektiven ändert sich der Sinn.",
+   "ex": [["Es aburrido.", "Er ist langweilig."], ["Está aburrido.", "Er langweilt sich."], ["Es listo.", "Er ist klug."], ["Está listo.", "Er ist fertig."]]}
+ ],
+ "x": [
+  {"q": "Yo ___ de Alemania.", "o": ["soy", "estoy"], "a": "soy", "de": "Ich bin aus Deutschland."},
+  {"q": "¿Dónde ___ el baño?", "o": ["es", "está"], "a": "está", "de": "Wo ist die Toilette?"},
+  {"q": "Mi hermana ___ profesora.", "o": ["es", "está"], "a": "es", "de": "Meine Schwester ist Lehrerin."},
+  {"q": "Hoy ___ muy cansado.", "o": ["soy", "estoy"], "a": "estoy", "de": "Heute bin ich sehr müde."},
+  {"q": "___ las diez.", "o": ["Son", "Están"], "a": "Son", "de": "Es ist zehn Uhr."},
+  {"q": "El café ___ frío.", "o": ["es", "está"], "a": "está", "de": "Der Kaffee ist kalt."},
+  {"q": "Madrid ___ una ciudad bonita.", "o": ["es", "está"], "a": "es", "de": "Madrid ist eine schöne Stadt."},
+  {"q": "Nosotros ___ en el hotel.", "o": ["somos", "estamos"], "a": "estamos", "de": "Wir sind im Hotel."},
+  {"q": "¿Cómo ___? (estar, tú)", "a": "estás", "de": "Wie geht es dir?"},
+  {"q": "Ellos ___ de Italia. (ser)", "a": "son", "de": "Sie sind aus Italien."}
+ ]},
+{"id": "g03", "t": "Verneinung", "s": "no, nada, nadie, nunca",
+ "sec": [
+  {"h": "no vor das Verb", "p": "Verneint wird mit *no* direkt vor dem Verb.",
+   "ex": [["No hablo francés.", "Ich spreche kein Französisch."], ["No entiendo.", "Ich verstehe nicht."], ["No es caro.", "Es ist nicht teuer."]]},
+  {"h": "Pronomen bleiben dazwischen", "p": "Kleine Pronomen (*me, te, lo, la …*) stehen zwischen *no* und dem Verb.",
+   "ex": [["No lo sé.", "Ich weiß es nicht."], ["No me gusta.", "Das gefällt mir nicht."]]},
+  {"h": "Doppelte Verneinung ist richtig", "p": "*nada* (nichts), *nadie* (niemand), *nunca* (nie): Stehen sie nach dem Verb, kommt trotzdem *no* davor. Am Satzanfang fällt *no* weg.",
+   "ex": [["No tengo nada.", "Ich habe nichts."], ["No hay nadie.", "Es ist niemand da."], ["No bebo nunca café.", "Ich trinke nie Kaffee."], ["Nunca bebo café.", "Ich trinke nie Kaffee."]]}
+ ],
+ "x": [
+  {"q": "___ entiendo.", "a": "No", "de": "Ich verstehe nicht."},
+  {"q": "No tengo ___.", "o": ["nada", "algo"], "a": "nada", "de": "Ich habe nichts."},
+  {"q": "No hay ___ en la calle.", "o": ["nadie", "alguien"], "a": "nadie", "de": "Es ist niemand auf der Straße."},
+  {"q": "___", "o": ["No me gusta.", "Me no gusta."], "a": "No me gusta.", "de": "Das gefällt mir nicht."},
+  {"q": "___", "o": ["No lo sé.", "Lo no sé."], "a": "No lo sé.", "de": "Ich weiß es nicht."},
+  {"q": "Nunca ___ carne.", "o": ["como", "no como"], "a": "como", "de": "Ich esse nie Fleisch."},
+  {"q": "No como ___ carne.", "o": ["nunca", "nada"], "a": "nunca", "de": "Ich esse nie Fleisch."},
+  {"q": "No ___ inglés. (hablar, yo)", "a": "hablo", "de": "Ich spreche kein Englisch."}
+ ]},
+{"id": "g04", "t": "Fragen", "s": "¿…?, Fragewörter",
+ "sec": [
+  {"h": "Ja/Nein-Fragen", "p": "Die Wortstellung bleibt wie im Aussagesatz, nur die Stimme geht am Ende hoch. Geschrieben steht am Anfang ein umgedrehtes *¿*.",
+   "ex": [["¿Hablas inglés?", "Sprichst du Englisch?"], ["¿Tienes tiempo?", "Hast du Zeit?"], ["¿Está abierto?", "Ist es geöffnet?"]]},
+  {"h": "Fragewörter", "p": "Fragewörter tragen immer einen Akzent.",
+   "ex": [["¿Qué?", "Was?"], ["¿Quién?", "Wer?"], ["¿Dónde?", "Wo?"], ["¿Adónde?", "Wohin?"], ["¿Cuándo?", "Wann?"], ["¿Cómo?", "Wie?"], ["¿Por qué?", "Warum?"], ["¿Cuánto?", "Wie viel?"], ["¿Cuál?", "Welche(r)?"]]},
+  {"h": "Im Alltag", "p": "Die Antwort auf *¿por qué?* beginnt mit *porque* (weil) – zusammen und ohne Akzent.",
+   "ex": [["¿Dónde está la estación?", "Wo ist der Bahnhof?"], ["¿Cuánto cuesta?", "Wie viel kostet das?"], ["¿A qué hora sale el tren?", "Um wie viel Uhr fährt der Zug?"], ["¿Por qué no vienes?", "Warum kommst du nicht?"], ["Porque estoy cansado.", "Weil ich müde bin."]]}
+ ],
+ "x": [
+  {"q": "¿___ está el hotel?", "o": ["Dónde", "Cuándo", "Quién"], "a": "Dónde", "de": "Wo ist das Hotel?"},
+  {"q": "¿___ cuesta?", "o": ["Cuánto", "Cómo", "Qué"], "a": "Cuánto", "de": "Wie viel kostet das?"},
+  {"q": "¿___ te llamas?", "o": ["Cómo", "Qué", "Cuál"], "a": "Cómo", "de": "Wie heißt du?"},
+  {"q": "¿___ es él?", "o": ["Quién", "Qué", "Dónde"], "a": "Quién", "de": "Wer ist er?"},
+  {"q": "¿___ llega el tren?", "o": ["Cuándo", "Dónde", "Cuánto"], "a": "Cuándo", "de": "Wann kommt der Zug an?"},
+  {"q": "¿___ vas?", "o": ["Adónde", "Dónde"], "a": "Adónde", "de": "Wohin gehst du?"},
+  {"q": "¿___ quieres beber?", "o": ["Qué", "Quién"], "a": "Qué", "de": "Was möchtest du trinken?"},
+  {"q": "¿___ no comes?", "o": ["Por qué", "Porque"], "a": "Por qué", "de": "Warum isst du nicht?"},
+  {"q": "No como ___ no tengo hambre.", "o": ["porque", "por qué"], "a": "porque", "de": "Ich esse nicht, weil ich keinen Hunger habe."}
+ ]},
+{"id": "g05", "t": "hay oder estar", "s": "es gibt / sich befinden",
+ "sec": [
+  {"h": "hay = es gibt", "p": "*hay* ändert sich nie – für eine Sache und für mehrere. Meist mit *un/una*, Zahl oder ohne Artikel.",
+   "ex": [["Hay un banco aquí.", "Hier gibt es eine Bank."], ["Hay dos camas.", "Es gibt zwei Betten."], ["¿Hay wifi?", "Gibt es WLAN?"]]},
+  {"h": "estar = sich befinden", "p": "Für bestimmte, bekannte Dinge (mit *el/la* oder Namen) nimmt man *estar*.",
+   "ex": [["¿Dónde está el banco?", "Wo ist die Bank?"], ["El Prado está en Madrid.", "Der Prado ist in Madrid."]]},
+  {"h": "hay que = man muss", "p": "*hay que* + Infinitiv drückt eine allgemeine Pflicht aus.",
+   "ex": [["Hay que pagar en efectivo.", "Man muss bar zahlen."], ["Hay que reservar.", "Man muss reservieren."]]}
+ ],
+ "x": [
+  {"q": "¿___ una farmacia cerca?", "o": ["Hay", "Está"], "a": "Hay", "de": "Gibt es eine Apotheke in der Nähe?"},
+  {"q": "¿Dónde ___ la farmacia?", "o": ["hay", "está"], "a": "está", "de": "Wo ist die Apotheke?"},
+  {"q": "En la habitación ___ dos camas.", "o": ["hay", "están"], "a": "hay", "de": "Im Zimmer gibt es zwei Betten."},
+  {"q": "Las llaves ___ en la mesa.", "o": ["hay", "están"], "a": "están", "de": "Die Schlüssel liegen auf dem Tisch."},
+  {"q": "No ___ agua caliente.", "o": ["hay", "está"], "a": "hay", "de": "Es gibt kein warmes Wasser."},
+  {"q": "El hotel ___ en el centro.", "o": ["hay", "está"], "a": "está", "de": "Das Hotel liegt im Zentrum."},
+  {"q": "___ que esperar.", "o": ["Hay", "Es"], "a": "Hay", "de": "Man muss warten."}
+ ]},
+{"id": "g06", "t": "gustar", "s": "mögen, gefallen",
+ "sec": [
+  {"h": "Was gefällt, ist das Subjekt", "p": "Wörtlich: „Mir gefällt …“. Eine Sache: *gusta*, mehrere: *gustan*. Davor steht, wem es gefällt: *me, te, le, nos, os, les*.",
+   "ex": [["Me gusta el café.", "Ich mag Kaffee."], ["Me gustan los gatos.", "Ich mag Katzen."], ["¿Te gusta España?", "Gefällt dir Spanien?"], ["Nos gusta la música.", "Wir mögen Musik."]]},
+  {"h": "Mit Tätigkeiten", "p": "Bei einem Verb im Infinitiv steht immer *gusta*.",
+   "ex": [["Me gusta bailar.", "Ich tanze gern."], ["Nos gusta viajar.", "Wir reisen gern."]]},
+  {"h": "Personen nennen, verneinen, verstärken", "p": "Mit *a* + Person wird klar oder betont, wem es gefällt. *encantar* funktioniert genauso.",
+   "ex": [["A María le gusta el vino.", "María mag Wein."], ["A mí me gusta.", "Mir gefällt es."], ["No me gusta nada.", "Das gefällt mir überhaupt nicht."], ["Me encanta.", "Ich liebe es."]]}
+ ],
+ "x": [
+  {"q": "Me ___ el chocolate.", "o": ["gusta", "gustan"], "a": "gusta", "de": "Ich mag Schokolade."},
+  {"q": "Me ___ las fresas.", "o": ["gusta", "gustan"], "a": "gustan", "de": "Ich mag Erdbeeren."},
+  {"q": "¿___ gusta la música? (dir)", "o": ["Te", "Me", "Le"], "a": "Te", "de": "Magst du Musik?"},
+  {"q": "___ gusta viajar. (uns)", "o": ["Nos", "Os", "Les"], "a": "Nos", "de": "Wir reisen gern."},
+  {"q": "A Juan ___ gusta el fútbol.", "o": ["le", "lo", "se"], "a": "le", "de": "Juan mag Fußball."},
+  {"q": "No me ___ los lunes.", "o": ["gusta", "gustan"], "a": "gustan", "de": "Ich mag keine Montage."},
+  {"q": "Me ___ cocinar.", "o": ["gusta", "gustan"], "a": "gusta", "de": "Ich koche gern."},
+  {"q": "A mis padres ___ gusta el mar.", "o": ["les", "le"], "a": "les", "de": "Meine Eltern mögen das Meer."}
+ ]},
+{"id": "g07", "t": "Zukunft mit ir a", "s": "voy a + Infinitiv",
+ "sec": [
+  {"h": "Pläne ausdrücken", "p": "*ir* (voy, vas, va, vamos, vais, van) + *a* + Infinitiv – so spricht man im Alltag über die Zukunft.",
+   "ex": [["Voy a comer.", "Ich werde essen."], ["Vamos a visitar el museo.", "Wir werden das Museum besuchen."], ["¿Qué vas a hacer mañana?", "Was machst du morgen?"], ["Va a llover.", "Es wird regnen."]]},
+  {"h": "Zeitangaben", "p": "Diese Wörter passen gut dazu.",
+   "ex": [["mañana", "morgen"], ["esta noche", "heute Abend"], ["la semana que viene", "nächste Woche"], ["el año que viene", "nächstes Jahr"], ["Esta noche vamos a salir.", "Heute Abend gehen wir aus."]]},
+  {"h": "Vamos a … = Lass uns …", "p": "*Vamos a* + Ort oder Infinitiv ist auch ein Vorschlag.",
+   "ex": [["¡Vamos a la playa!", "Lass uns an den Strand gehen!"], ["Vamos a ver.", "Mal sehen."]]}
+ ],
+ "x": [
+  {"q": "Mañana ___ a trabajar. (ich)", "o": ["voy", "vas", "va"], "a": "voy", "de": "Morgen werde ich arbeiten."},
+  {"q": "¿Qué ___ a hacer? (du)", "o": ["vas", "va", "vais"], "a": "vas", "de": "Was wirst du machen?"},
+  {"q": "Nosotros ___ a cenar fuera.", "o": ["vamos", "van"], "a": "vamos", "de": "Wir werden auswärts zu Abend essen."},
+  {"q": "Voy ___ comprar pan.", "o": ["a", "de"], "a": "a", "de": "Ich werde Brot kaufen."},
+  {"q": "Esta noche va a ___.", "o": ["llover", "llueve"], "a": "llover", "de": "Heute Nacht wird es regnen."},
+  {"q": "Ellos ___ a viajar a México. (ir)", "a": "van", "de": "Sie werden nach Mexiko reisen."},
+  {"q": "Vosotros ___ a llegar tarde. (ir)", "a": "vais", "de": "Ihr werdet zu spät kommen."}
+ ]},
+{"id": "g08", "t": "Vergangenheit 1: Perfekt", "s": "he comido – pretérito perfecto",
+ "sec": [
+  {"h": "haber + Partizip", "p": "*he, has, ha, hemos, habéis, han* + Partizip. In Spanien für Vergangenes von heute, dieser Woche, diesem Jahr – und für Erfahrungen.",
+   "ex": [["He comido.", "Ich habe gegessen."], ["Hoy hemos visitado el museo.", "Heute haben wir das Museum besucht."], ["¿Has estado en Barcelona?", "Warst du schon in Barcelona?"], ["Esta semana he trabajado mucho.", "Diese Woche habe ich viel gearbeitet."]]},
+  {"h": "Partizip bilden", "p": "*-ar → -ado*, *-er / -ir → -ido*. Das Partizip ändert sich nicht.",
+   "ex": [["hablar – hablado", "sprechen – gesprochen"], ["comer – comido", "essen – gegessen"], ["vivir – vivido", "leben – gelebt"]]},
+  {"h": "Unregelmäßige Partizipien", "p": "Diese kommen oft vor und lohnen sich auswendig.",
+   "ex": [["hacer – hecho", "machen – gemacht"], ["decir – dicho", "sagen – gesagt"], ["ver – visto", "sehen – gesehen"], ["escribir – escrito", "schreiben – geschrieben"], ["poner – puesto", "stellen – gestellt"], ["volver – vuelto", "zurückkommen – zurückgekommen"], ["abrir – abierto", "öffnen – geöffnet"], ["romper – roto", "zerbrechen – zerbrochen"]]}
+ ],
+ "x": [
+  {"q": "Hoy ___ trabajado mucho. (ich)", "o": ["he", "has", "ha"], "a": "he", "de": "Heute habe ich viel gearbeitet."},
+  {"q": "¿___ comido ya? (du)", "o": ["Has", "Ha", "He"], "a": "Has", "de": "Hast du schon gegessen?"},
+  {"q": "Ellos ___ llegado.", "o": ["han", "ha", "habéis"], "a": "han", "de": "Sie sind angekommen."},
+  {"q": "Esta mañana he ___ un café.", "o": ["tomado", "tomido"], "a": "tomado", "de": "Heute Morgen habe ich einen Kaffee getrunken."},
+  {"q": "Hemos ___ con él. (hablar)", "a": "hablado", "de": "Wir haben mit ihm gesprochen."},
+  {"q": "¿Qué has ___ hoy? (hacer)", "a": "hecho", "de": "Was hast du heute gemacht?"},
+  {"q": "No he ___ la película. (ver)", "a": "visto", "de": "Ich habe den Film nicht gesehen."},
+  {"q": "La tienda ha ___. (abrir)", "a": "abierto", "de": "Der Laden hat geöffnet."}
+ ]},
+{"id": "g09", "t": "Vergangenheit 2: Indefinido", "s": "ayer hablé – pretérito indefinido",
+ "sec": [
+  {"h": "Abgeschlossen, mit Zeitangabe", "p": "Für Ereignisse mit klar vergangenem Zeitpunkt: *ayer, la semana pasada, en 2019*. Endungen -ar: *é, aste, ó, amos, asteis, aron*. -er/-ir: *í, iste, ió, imos, isteis, ieron*.",
+   "ex": [["Ayer hablé con ella.", "Gestern habe ich mit ihr gesprochen."], ["El año pasado viajamos a México.", "Letztes Jahr sind wir nach Mexiko gereist."], ["¿Comiste paella?", "Hast du Paella gegessen?"], ["Vivieron en Sevilla.", "Sie haben in Sevilla gelebt."]]},
+  {"h": "Die Betonung zählt", "p": "*hablo* heißt „ich spreche“, *habló* heißt „er sprach“.",
+   "ex": [["Hablo español.", "Ich spreche Spanisch."], ["Él habló español.", "Er sprach Spanisch."]]},
+  {"h": "Wichtige Unregelmäßige", "p": "*ser* und *ir* haben dieselben Formen: *fui, fuiste, fue, fuimos, fuisteis, fueron*. Außerdem: *tener → tuve*, *estar → estuve*, *hacer → hice* (er: *hizo*).",
+   "ex": [["Ayer fui al cine.", "Gestern bin ich ins Kino gegangen."], ["Fue increíble.", "Es war unglaublich."], ["Tuve suerte.", "Ich hatte Glück."], ["Estuve en Madrid.", "Ich war in Madrid."], ["¿Qué hiciste ayer?", "Was hast du gestern gemacht?"]]},
+  {"h": "Perfekt oder Indefinido?", "p": "Heute, diese Woche → Perfekt. Gestern, letztes Jahr → Indefinido.",
+   "ex": [["Hoy he comido paella.", "Heute habe ich Paella gegessen."], ["Ayer comí paella.", "Gestern habe ich Paella gegessen."]]}
+ ],
+ "x": [
+  {"q": "Ayer ___ con mi madre. (hablar, yo)", "a": "hablé", "de": "Gestern habe ich mit meiner Mutter gesprochen."},
+  {"q": "El año pasado ___ a Perú. (wir)", "o": ["viajamos", "viajaron", "viajé"], "a": "viajamos", "de": "Letztes Jahr sind wir nach Peru gereist."},
+  {"q": "¿___ la película? (du)", "o": ["Viste", "Vio", "Vi"], "a": "Viste", "de": "Hast du den Film gesehen?"},
+  {"q": "Ayer ___ al cine. (ir, yo)", "a": "fui", "de": "Gestern bin ich ins Kino gegangen."},
+  {"q": "El concierto ___ genial.", "o": ["fue", "fui"], "a": "fue", "de": "Das Konzert war genial."},
+  {"q": "Hoy ___ mucho.", "o": ["he trabajado", "trabajé"], "a": "he trabajado", "de": "Heute habe ich viel gearbeitet."},
+  {"q": "Ayer ___ mucho.", "o": ["trabajé", "he trabajado"], "a": "trabajé", "de": "Gestern habe ich viel gearbeitet."},
+  {"q": "¿Qué ___ el sábado? (hacer, tú)", "a": "hiciste", "de": "Was hast du am Samstag gemacht?"},
+  {"q": "Él ___ muy bien.", "o": ["habló", "hablo"], "a": "habló", "de": "Er sprach sehr gut."}
+ ]},
+{"id": "g10", "t": "por oder para", "s": "für, wegen, durch",
+ "sec": [
+  {"h": "para: Ziel und Zweck", "p": "Für wen, wofür, wohin, bis wann.",
+   "ex": [["Es para ti.", "Das ist für dich."], ["Una mesa para dos.", "Ein Tisch für zwei."], ["Ahorro para viajar.", "Ich spare, um zu reisen."], ["Para mañana.", "Bis morgen (fällig)."]]},
+  {"h": "por: Grund, Weg, Tausch, Tageszeit", "p": "Wofür man dankt, wodurch man geht, wofür man zahlt.",
+   "ex": [["Gracias por todo.", "Danke für alles."], ["Paseo por el parque.", "Ich spaziere durch den Park."], ["Lo compré por diez euros.", "Ich habe es für zehn Euro gekauft."], ["Por la mañana.", "Am Morgen."], ["Por favor.", "Bitte."]]},
+  {"h": "Merksatz", "p": "*para* schaut nach vorn auf das Ziel, *por* schaut auf den Grund oder den Weg.", "ex": []}
+ ],
+ "x": [
+  {"q": "Gracias ___ la ayuda.", "o": ["por", "para"], "a": "por", "de": "Danke für die Hilfe."},
+  {"q": "Este regalo es ___ ti.", "o": ["para", "por"], "a": "para", "de": "Dieses Geschenk ist für dich."},
+  {"q": "Una mesa ___ cuatro, por favor.", "o": ["para", "por"], "a": "para", "de": "Einen Tisch für vier, bitte."},
+  {"q": "Caminamos ___ el centro.", "o": ["por", "para"], "a": "por", "de": "Wir gehen durch das Zentrum."},
+  {"q": "Trabajo ___ la mañana.", "o": ["por", "para"], "a": "por", "de": "Ich arbeite am Morgen."},
+  {"q": "Estudio español ___ viajar.", "o": ["para", "por"], "a": "para", "de": "Ich lerne Spanisch, um zu reisen."},
+  {"q": "Lo compré ___ cinco euros.", "o": ["por", "para"], "a": "por", "de": "Ich habe es für fünf Euro gekauft."}
+ ]}
+]}
