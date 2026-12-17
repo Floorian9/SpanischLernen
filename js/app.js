@@ -11,6 +11,8 @@ const ROUTES = {
   vocab: ['Wörter', '📖'],
   verbs: ['Verben', '🔤'],
   grammar: ['Grammatik', '📘'],
+  dialog: ['Dialoge', '💬'],
+  shadow: ['Shadowing', '🗣️'],
   stats: ['Statistik', '📊'],
   settings: ['Mehr', '⚙️'],
 };

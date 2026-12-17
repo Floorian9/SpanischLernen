@@ -7,6 +7,8 @@ const TILES = [
   ['vocab', 'Wörter', 'Wortschatz nach Thema'],
   ['verbs', 'Verben', 'Konjugation üben'],
   ['grammar', 'Grammatik', 'Mini-Lektionen'],
+  ['dialog', 'Dialoge', 'Rollenspiel & Shadowing'],
+  ['shadow', 'Shadowing', 'Nachsprechen'],
   ['stats', 'Statistik', 'Streak & Fortschritt'],
 ];
 
@@ -42,11 +44,11 @@ export async function render(root) {
     h('div', { class: 'card steps' },
       step(reviewsDone, 'Wiederholungen', p.due ? `${p.due} fällig` : 'keine fällig', p.due ? '#/review' : null),
       step(newDone, 'Neue Karten', `${p.newDone} gelernt` + (p.newAvail ? ` · ${p.newAvail} offen` : ''), p.newAvail ? '#/review' : null),
-      step(!!p.flags.lesson, 'Mini-Lektion', p.flags.lesson ? 'erledigt' : 'eine Grammatik-Lektion', '#/grammar/next'),
-      ),
+      step(!!p.flags.lesson, 'Mini-Lektion', p.flags.lesson ? 'erledigt' : 'Grammatik oder Dialog', '#/grammar/next'),
+      step(!!p.flags.shadow, 'Shadowing', p.flags.shadow ? 'erledigt' : '2 Minuten nachsprechen', '#/shadow')),
     p.leeches ? h('a', { class: 'card step warn-card', href: '#/review/leech' },
       h('span', { class: 'grow' }, h('b', {}, `Problemkarten (${p.leeches})`), h('small', { class: 'muted' }, 'Eigene Übungsrunde')),
-      h('span', { class: 'muted' }, '›')) : null,
+      h('span', { class: 'muted' }, '›')) : '',
     h('div', { class: 'grid' }, TILES.map(([r, t, s]) =>
       h('a', { class: 'tile', href: '#/' + r }, h('b', {}, t), h('small', {}, s)))),
     h('p', { class: 'muted small', style: 'margin-top:16px' }, 'Version ' + CONFIG.version),

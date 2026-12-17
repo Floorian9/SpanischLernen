@@ -63,6 +63,13 @@
    "f": "grammar/01.json",
    "t": "Grammatik 1",
    "n": 10
+  },
+  {
+   "id": "dlg-01",
+   "ty": "dialog",
+   "f": "dialogs/01.json",
+   "t": "Dialoge 1",
+   "n": 12
   }
  ]
 }

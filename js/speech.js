@@ -5,6 +5,7 @@ import { stop as stopTts } from './tts.js';
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 export const canListen = () => !!SR;
+export const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
 
 export const ERR = {
   'no-speech': 'Nichts gehört – bitte nochmal.',
@@ -81,6 +82,43 @@ export const suggest = (s) => (s >= 0.9 ? 3 : s >= 0.7 ? 2 : 1);
 export const diffNodes = (res) => h('span', { lang: 'es', class: 'es diff' },
   res.words.map((x) => h('span', { class: x.ok ? 'd-ok' : 'd-bad' }, x.w + ' ')));
 
+// ---------- Aufnahme (Shadowing) ----------
+/** Startet eine Mikrofon-Aufnahme. → {stop(): Promise<Blob>} */
+export async function record() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  const rec = new MediaRecorder(stream);
+  const chunks = [];
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.start();
+  let p = null;
+  return {
+    stop: () => (p ??= new Promise((res) => {
+      rec.onstop = () => { stream.getTracks().forEach((t) => t.stop()); res(new Blob(chunks, { type: rec.mimeType || 'audio/webm' })); };
+      if (rec.state === 'inactive') rec.onstop(); else rec.stop();
+    })),
+  };
+}
+
+let mine = null;
+/** Spielt eine eigene Aufnahme ab (Promise endet nach dem Abspielen) */
+export function playBlob(blob) {
+  stopPlayback();
+  stopTts();
+  const url = URL.createObjectURL(blob);
+  const a = new Audio(url);
+  return new Promise((res) => {
+    const end = () => { URL.revokeObjectURL(url); if (mine?.a === a) mine = null; res(); };
+    mine = { a, end };
+    a.onended = a.onerror = end;
+    a.play().catch(end);
+  });
+}
+export function stopPlayback() {
+  if (!mine) return;
+  mine.a.pause();
+  mine.end();
+}
+
 /** Mikrofon-Knopf mit Live-Text und Ergebnis. onResult(res) nach jeder Antwort. → {el, toggle(), busy()} */
 export function micPanel(targets, { onResult, onError, showTarget = true } = {}) {
   const btn = h('button', { class: 'mic-btn', 'aria-label': 'Sprechen', onclick: () => toggle() }, '🎤');
@@ -92,6 +130,7 @@ export function micPanel(targets, { onResult, onError, showTarget = true } = {})
   function toggle() {
     if (cur) { cur.stop(); return; }
     stopTts();
+    stopPlayback();
     out.replaceChildren();
     live.textContent = 'Ich höre zu …';
     live.classList.add('muted');
